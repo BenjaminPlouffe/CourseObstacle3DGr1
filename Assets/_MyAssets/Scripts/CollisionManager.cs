@@ -1,7 +1,16 @@
+using System;
 using UnityEngine;
 
 public class CollisionManager : MonoBehaviour
 {
+    public static event EventHandler<OnCollisionOccuredEventArgs> OnCollisionOccured;
+
+    public class OnCollisionOccuredEventArgs : EventArgs
+    {
+        public int CollisionValue; // Argument de l'évènement
+    }
+
+
     [SerializeField] private Material _hitMaterial = default(Material);
     [SerializeField] private int _collisionValue = 1;
 
@@ -24,9 +33,10 @@ public class CollisionManager : MonoBehaviour
                 }
             }
 
-
-            //Augmenter le nombre de collision
-            GameManager.Instance.AddCollision(_collisionValue);
+            OnCollisionOccured?.Invoke(this, new OnCollisionOccuredEventArgs
+            {
+                CollisionValue = _collisionValue
+            });
 
             _estToucher = true;
         }

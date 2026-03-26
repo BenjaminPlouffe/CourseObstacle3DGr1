@@ -1,7 +1,16 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
+    public static event EventHandler OnPlayerPaused;
+
+    public static void TriggerOnplayerPause(object sender)
+    {
+        OnPlayerPaused?.Invoke(sender, EventArgs.Empty);
+    }
+    
     [SerializeField] private float _playerSpeed = 10f;
     [SerializeField] private float _playerRotationSpeed = 1000f;
 
@@ -15,13 +24,24 @@ public class Player : MonoBehaviour
         _playerInputActions = new PlayerInputActions();
         _playerInputActions.Player.Enable();
         _playerInputActions.Player.Dance.performed += Dance_performed;
+        _playerInputActions.Player.Pause.performed += Pause_performed;
 
         _rb = GetComponent<Rigidbody>();
     }
 
+    private void Pause_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        OnPlayerPaused?.Invoke(this, EventArgs.Empty);
+    }
+
     private void Dance_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        _animator.SetBool("isDancing", true);
+        
+        if (SceneManager.GetActiveScene().buildIndex == 2) 
+        {
+            _animator.SetBool("isDancing", true);
+        }
+        
     }
 
     private void OnDestroy()
@@ -60,13 +80,15 @@ public class Player : MonoBehaviour
                 , _playerRotationSpeed * Time.deltaTime);
 
             // Jouer l'animation de marche
-            _animator.SetBool("isDancing", false);
+            if (SceneManager.GetActiveScene().buildIndex == 2)
+            {
+                _animator.SetBool("isDancing", false);
+            }
            _animator.SetBool("isWalking", true);
         }
         else
         {
             _animator.SetBool("isWalking", false);
-            //_animator.SetBool("isDancing", false);
         }
     }
 
