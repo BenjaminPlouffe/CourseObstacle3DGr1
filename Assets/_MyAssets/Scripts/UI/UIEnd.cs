@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class UIEnd : MonoBehaviour
+public class UIEnd : UI
 {
     [SerializeField] private TextMeshProUGUI _txtTotalTime;
     [SerializeField] private TextMeshProUGUI _txtTotalCollisions;
@@ -30,19 +30,5 @@ public class UIEnd : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(_restartButton.gameObject);
 
 
-    }
-
-    public void OnQuitClick()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit(); // Quitter l'exécutable en cours
-#endif
-    }
-
-    public void OnRestartClick()
-    {
-        SceneManager.LoadScene(0);
     }
 }

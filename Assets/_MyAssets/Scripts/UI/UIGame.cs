@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class UIGame : MonoBehaviour
+public class UIGame : UI
 {
     public static UIGame Instance;
 
@@ -67,20 +67,6 @@ public class UIGame : MonoBehaviour
         _txtCollisions.text = $"Collisions : {GameManager.Instance.NbCollisions}";
     }
 
-
-    public void OnQuitClick()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit(); // Quitter l'exécutable en cours
-#endif
-    }
-
-    public void OnRestartClick()
-    {
-        SceneManager.LoadScene(0);
-    }
 
     public void OnContinueClick()
     {

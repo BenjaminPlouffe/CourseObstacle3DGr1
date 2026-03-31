@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class UIStart : MonoBehaviour
+public class UIStart : UI
 {
     [SerializeField] GameObject _startPanel;
     [SerializeField] GameObject _instructionsPanel;
@@ -49,14 +49,5 @@ public class UIStart : MonoBehaviour
         _startPanel.SetActive(true);
         _instructionsPanel.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_startButton.gameObject);
-    }
-
-    public void OnQuitClick()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit(); // Quitter l'exécutable en cours
-#endif
     }
 }
